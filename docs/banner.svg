@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="askbox — Drop-in hybrid-retrieval RAG.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1f"/>
+      <stop offset="100%" stop-color="#060a18"/>
+    </linearGradient>
+    <linearGradient id="namegrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.0"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="violetflow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.0"/>
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1f2937" stroke-width="0.5" opacity="0.5"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <ellipse cx="970" cy="160" rx="380" ry="220" fill="url(#glow)"/>
+
+  <!-- LEFT -->
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, system-ui, sans-serif">
+    <g transform="translate(60, 80)">
+      <rect width="64" height="64" rx="12" fill="none" stroke="#34d399" stroke-opacity="0.6" stroke-width="2"/>
+      <!-- ? glyph in box -->
+      <text x="32" y="46" font-size="34" font-weight="800" fill="url(#namegrad)" text-anchor="middle">?</text>
+      <path d="M 0 8 L 0 0 L 8 0" fill="none" stroke="#22d3ee" stroke-width="2"/>
+      <path d="M 56 0 L 64 0 L 64 8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+      <path d="M 64 56 L 64 64 L 56 64" fill="none" stroke="#22d3ee" stroke-width="2"/>
+      <path d="M 8 64 L 0 64 L 0 56" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    </g>
+
+    <text x="148" y="118" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#64748b" letter-spacing="2.5">~/askbox $ box.ask("...")</text>
+
+    <text x="60" y="180" font-size="68" font-weight="800" fill="url(#namegrad)" letter-spacing="-2.5" filter="url(#neon)">
+      askbox
+    </text>
+
+    <text x="60" y="216" font-size="18" font-weight="500" fill="#cbd5e1" letter-spacing="0.3">
+      Drop-in hybrid-retrieval RAG. One folder. One file. One question.
+    </text>
+
+    <g transform="translate(60, 240)" font-family="ui-monospace, Consolas, monospace">
+      <g><rect width="64" height="28" rx="14" fill="#0f172a" stroke="#34d399" stroke-opacity="0.55"/><text x="32" y="19" font-size="11" font-weight="700" fill="#34d399" text-anchor="middle">HYBRID</text></g>
+      <g transform="translate(76, 0)"><rect width="52" height="28" rx="14" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.55"/><text x="26" y="19" font-size="11" font-weight="700" fill="#22d3ee" text-anchor="middle">BM25</text></g>
+      <g transform="translate(140, 0)"><rect width="64" height="28" rx="14" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.55"/><text x="32" y="19" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="middle">COSINE</text></g>
+      <g transform="translate(216, 0)"><rect width="84" height="28" rx="14" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.55"/><text x="42" y="19" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">CITATIONS</text></g>
+      <g transform="translate(312, 0)"><rect width="60" height="28" rx="14" fill="#0f172a" stroke="#f0abfc" stroke-opacity="0.55"/><text x="30" y="19" font-size="11" font-weight="700" fill="#f0abfc" text-anchor="middle">SQLITE</text></g>
+    </g>
+
+    <text x="60" y="304" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#475569" letter-spacing="2.4">
+      MIT  ·  PURE PYTHON  ·  ZERO DEPS  ·  RRF FUSION
+    </text>
+  </g>
+
+  <!-- RIGHT: corpus → splitter → BM25 / VECTOR → RRF fusion → answer -->
+  <g transform="translate(700, 50)">
+    <rect x="0" y="0" width="540" height="240" rx="10" fill="#070a14" stroke="#1e293b"/>
+    <rect x="0" y="0" width="540" height="26" rx="10" fill="#0f172a"/>
+    <rect x="0" y="18" width="540" height="8" fill="#0f172a"/>
+    <g font-family="ui-monospace, Consolas, monospace" font-size="10">
+      <circle cx="14" cy="13" r="3.5" fill="#ef4444"/>
+      <circle cx="26" cy="13" r="3.5" fill="#fbbf24"/>
+      <circle cx="38" cy="13" r="3.5" fill="#22d3ee"/>
+      <text x="56" y="17" fill="#64748b">box.ask("policy?")</text>
+      <rect x="430" y="5" width="100" height="16" rx="8" fill="#0a1f14" stroke="#34d399" stroke-opacity="0.55"/>
+      <text x="480" y="16" fill="#34d399" text-anchor="middle">k=5 hits</text>
+    </g>
+
+    <!-- CORPUS stack (3 stacked rectangles) -->
+    <g transform="translate(20, 90)" font-family="ui-monospace, Consolas, monospace">
+      <rect x="0" y="-12" width="56" height="14" rx="2" fill="#0a0e1f" stroke="#a78bfa" stroke-opacity="0.55"/>
+      <rect x="0" y="-4" width="56" height="14" rx="2" fill="#0a0e1f" stroke="#a78bfa" stroke-opacity="0.7"/>
+      <rect x="0" y="4" width="56" height="14" rx="2" fill="#0a0e1f" stroke="#a78bfa" stroke-opacity="0.85"/>
+      <text x="28" y="14" font-size="8" fill="#a78bfa" text-anchor="middle" font-weight="700">docs</text>
+      <text x="28" y="36" font-size="8" fill="#64748b" text-anchor="middle">corpus</text>
+    </g>
+
+    <!-- arrow corpus -> splitter -->
+    <g fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-opacity="0.85">
+      <path d="M 80 92 L 108 92" stroke-linecap="round"/>
+      <polygon points="108,88 116,92 108,96" fill="#a78bfa"/>
+    </g>
+
+    <!-- SPLITTER -->
+    <g transform="translate(118, 76)" font-family="ui-monospace, Consolas, monospace">
+      <rect width="58" height="36" rx="6" fill="#0a0e1f" stroke="#a78bfa" stroke-opacity="0.7"/>
+      <text x="29" y="14" font-size="8" fill="#64748b" text-anchor="middle" letter-spacing="1.2">SPLIT</text>
+      <text x="29" y="28" font-size="10" fill="#a78bfa" text-anchor="middle" font-weight="700">chunks</text>
+    </g>
+
+    <!-- splitter branches: BM25 (top) and VECTOR (bottom) -->
+    <g fill="none" stroke="url(#flow)" stroke-width="1.5" stroke-opacity="0.95">
+      <path d="M 176 88 Q 200 88 220 70"/>
+      <path d="M 176 100 Q 200 100 220 118"/>
+      <polygon points="220,66 228,70 220,74" fill="#22d3ee"/>
+      <polygon points="220,114 228,118 220,122" fill="#22d3ee"/>
+    </g>
+
+    <!-- BM25 path (top) -->
+    <g transform="translate(228, 54)" font-family="ui-monospace, Consolas, monospace">
+      <rect width="82" height="32" rx="6" fill="#0a0e1f" stroke="#22d3ee" stroke-opacity="0.7"/>
+      <text x="41" y="13" font-size="8" fill="#64748b" text-anchor="middle" letter-spacing="1.2">SPARSE</text>
+      <text x="41" y="26" font-size="11" fill="#22d3ee" text-anchor="middle" font-weight="700">BM25</text>
+    </g>
+
+    <!-- VECTOR path (bottom) -->
+    <g transform="translate(228, 102)" font-family="ui-monospace, Consolas, monospace">
+      <rect width="82" height="32" rx="6" fill="#0a0e1f" stroke="#a78bfa" stroke-opacity="0.7"/>
+      <text x="41" y="13" font-size="8" fill="#64748b" text-anchor="middle" letter-spacing="1.2">DENSE</text>
+      <text x="41" y="26" font-size="11" fill="#a78bfa" text-anchor="middle" font-weight="700">VECTOR</text>
+    </g>
+
+    <!-- arrows BM25/VECTOR -> RRF fusion -->
+    <g fill="none" stroke="url(#violetflow)" stroke-width="1.5" stroke-opacity="0.95">
+      <path d="M 310 70 Q 332 70 350 92"/>
+      <path d="M 310 118 Q 332 118 350 92"/>
+      <polygon points="350,88 358,92 350,96" fill="#22d3ee"/>
+    </g>
+
+    <!-- RRF fusion box -->
+    <g transform="translate(358, 76)" font-family="ui-monospace, Consolas, monospace">
+      <rect width="74" height="36" rx="6" fill="#0a0e1f" stroke="#34d399" stroke-opacity="0.7"/>
+      <text x="37" y="14" font-size="8" fill="#64748b" text-anchor="middle" letter-spacing="1.2">FUSION</text>
+      <text x="37" y="28" font-size="10" fill="#34d399" text-anchor="middle" font-weight="700">RRF k=60</text>
+    </g>
+
+    <!-- arrow RRF -> answer -->
+    <g fill="none" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.9">
+      <path d="M 432 92 L 458 92" stroke-linecap="round"/>
+      <polygon points="458,88 466,92 458,96" fill="#34d399"/>
+    </g>
+
+    <!-- answer card with citation -->
+    <g transform="translate(466, 68)" font-family="ui-monospace, Consolas, monospace">
+      <rect width="56" height="50" rx="6" fill="#0a1f14" stroke="#34d399" stroke-opacity="0.85"/>
+      <text x="28" y="14" font-size="8" fill="#64748b" text-anchor="middle" letter-spacing="1.2">ANSWER</text>
+      <circle cx="28" cy="30" r="5" fill="#34d399">
+        <animate attributeName="opacity" values="1;0.4;1" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <text x="28" y="46" font-size="8" fill="#34d399" text-anchor="middle" font-weight="700">[1] doc.md</text>
+    </g>
+
+    <!-- floating similarity score -->
+    <g transform="translate(390, 138)" font-family="ui-monospace, Consolas, monospace">
+      <rect width="56" height="20" rx="10" fill="#0a0e1f" stroke="#fbbf24" stroke-opacity="0.7"/>
+      <text x="28" y="14" font-size="10" fill="#fbbf24" text-anchor="middle" font-weight="700">0.87</text>
+    </g>
+
+    <!-- chunk bars at bottom -->
+    <g transform="translate(20, 192)" font-family="ui-monospace, Consolas, monospace">
+      <text x="0" y="-2" font-size="8" fill="#64748b" letter-spacing="1.5">CHUNKS // varying length</text>
+      <g>
+        <rect x="0" y="6" width="36" height="8" rx="1" fill="#34d399" opacity="0.85"/>
+        <rect x="40" y="6" width="20" height="8" rx="1" fill="#22d3ee" opacity="0.7"/>
+        <rect x="64" y="6" width="60" height="8" rx="1" fill="#a78bfa" opacity="0.6"/>
+        <rect x="128" y="6" width="28" height="8" rx="1" fill="#34d399" opacity="0.85"/>
+        <rect x="160" y="6" width="44" height="8" rx="1" fill="#22d3ee" opacity="0.7"/>
+        <rect x="208" y="6" width="80" height="8" rx="1" fill="#a78bfa" opacity="0.6"/>
+        <rect x="292" y="6" width="24" height="8" rx="1" fill="#34d399" opacity="0.85"/>
+        <rect x="320" y="6" width="52" height="8" rx="1" fill="#22d3ee" opacity="0.7"/>
+        <rect x="376" y="6" width="40" height="8" rx="1" fill="#a78bfa" opacity="0.6"/>
+        <rect x="420" y="6" width="32" height="8" rx="1" fill="#34d399" opacity="0.85"/>
+        <rect x="456" y="6" width="48" height="8" rx="1" fill="#22d3ee" opacity="0.7"/>
+      </g>
+      <g font-size="8" fill="#64748b">
+        <text x="0" y="32">tokenize</text>
+        <text x="80" y="32" fill="#22d3ee">embed</text>
+        <text x="150" y="32" fill="#a78bfa">retrieve</text>
+        <text x="232" y="32" fill="#34d399">rerank</text>
+        <text x="300" y="32" fill="#fbbf24">cite</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="0" y="318" width="1280" height="2" fill="#34d399" opacity="0.55"/>
+</svg>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="askbox — Drop-in hybrid-retrieval RAG." width="100%"/>
+</p>
+
 # askbox
 
 **RAG without the religion.** Three lines. One file. Zero infrastructure.
